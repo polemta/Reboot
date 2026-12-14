@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Declaração acima: documento XML versão 1.0 com codificação UTF-8 (suporta acentos e caracteres especiais). Deve ser a primeira linha do arquivo -->
+
+<!-- Tag raiz obrigatória que abre o mapa do site e informa aos buscadores o padrão oficial do protocolo Sitemap -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Bloco que agrupa todas as informações de uma única página (neste caso, a Home com a vitrine de peças) -->
+  <url>
+    <!-- Endereço completo (URL absoluta) da página principal. Nunca use caminhos relativos como "./index.html" -->
+    <loc>https://seusite.com.br/</loc>
+
+    <!-- Data da última modificação relevante da página no formato internacional (AAAA-MM-DD) -->
+    <lastmod>2026-12-07</lastmod>
+
+    <!-- Frequência estimada de atualização da página (valores comuns: always, hourly, daily, weekly, monthly, yearly, never) -->
+    <changefreq>daily</changefreq>
+
+    <!-- Importância da página em relação às outras do mesmo site (escala de 0.0 a 1.0; 1.0 é o máximo, ideal para a Home) -->
+    <priority>1.0</priority>
+  <!-- Fecha o bloco de informações da página principal -->
+  </url>
+
+  <!-- Bloco da página de login -->
+  <url>
+    <loc>https://seusite.com.br/login.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.5</priority>
+  </url>
+
+  <!-- Bloco da página de cadastro de novos usuários -->
+  <url>
+    <loc>https://seusite.com.br/cadastro.html</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+</urlset>

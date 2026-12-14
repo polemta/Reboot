@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel admin · TrocaPeças</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Re<span>Boot</span></a>
+    <nav>
+      <a href="index.html">Vitrine</a>
+      <a href="anunciar.html" data-visivel="logado">Anunciar peça</a>
+      <a href="meus-anuncios.html" data-visivel="logado">Meus anúncios</a>
+      <a href="admin.html" data-visivel="admin">Painel admin</a>
+      <a href="login.html" data-visivel="visitante">Entrar</a>
+      <a href="cadastro.html" class="botao-nav" data-visivel="visitante">Criar conta</a>
+      <span id="saudacao" data-visivel="logado"></span>
+      <button id="btn-sair" type="button" data-visivel="logado">Sair</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="cabecalho-pagina"><h1>Painel do administrador</h1></div>
+    <p id="mensagem" class="mensagem" role="alert"></p>
+
+    <section class="secao-admin">
+      <h2>Anúncios</h2>
+      <div class="rolagem">
+        <table>
+          <thead><tr><th>Peça</th><th>Tipo</th><th>Categoria</th><th>Anunciante</th><th>Status</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-anuncios"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="secao-admin">
+      <h2>Usuários</h2>
+      <div class="rolagem">
+        <table>
+          <thead><tr><th>Nome</th><th>E-mail</th><th>Perfil</th><th>Ações</th></tr></thead>
+          <tbody id="tabela-usuarios"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="secao-admin">
+      <h2>Categorias</h2>
+      <form id="form-categoria" class="form-linha">
+        <input type="text" id="nova-categoria" placeholder="Nova categoria (ex.: Placa de rede)" required aria-label="Nova categoria">
+        <button type="submit" class="botao">Adicionar categoria</button>
+      </form>
+      <ul id="lista-categorias" class="lista-categorias"></ul>
+    </section>
+  </main>
+
+  <template id="tpl-anuncio">
+    <tr>
+      <td data-campo="titulo"></td>
+      <td data-campo="tipo"></td>
+      <td data-campo="categoria"></td>
+      <td data-campo="vendedor"></td>
+      <td data-campo="status"></td>
+      <td><button type="button" class="btn-pequeno btn-excluir">Excluir</button></td>
+    </tr>
+  </template>
+
+  <template id="tpl-usuario">
+    <tr>
+      <td data-campo="nome"></td>
+      <td data-campo="email"></td>
+      <td data-campo="tipo"></td>
+      <td><button type="button" class="btn-pequeno btn-excluir">Excluir</button></td>
+    </tr>
+  </template>
+
+  <template id="tpl-categoria">
+    <li>
+      <span data-campo="nome"></span>
+      <button type="button" class="btn-pequeno btn-excluir" aria-label="Remover categoria">Remover</button>
+    </li>
+  </template>
+
+  <script src="js/classes.js"></script>
+  <script src="js/sessao.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

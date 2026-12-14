@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Criar conta · TrocaPeças</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html">Re<span>Boot</span></a>
+    <nav>
+      <a href="index.html">Vitrine</a>
+      <a href="anunciar.html" data-visivel="logado">Anunciar peça</a>
+      <a href="meus-anuncios.html" data-visivel="logado">Meus anúncios</a>
+      <a href="admin.html" data-visivel="admin">Painel admin</a>
+      <a href="login.html" data-visivel="visitante">Entrar</a>
+      <a href="cadastro.html" class="botao-nav" data-visivel="visitante">Criar conta</a>
+      <span id="saudacao" data-visivel="logado"></span>
+      <button id="btn-sair" type="button" data-visivel="logado">Sair</button>
+    </nav>
+  </header>
+
+  <main class="estreito">
+    <section class="painel">
+      <h1>Criar conta</h1>
+      <p>Leva menos de um minuto.</p>
+      <form id="form-cadastro">
+        <label for="nome">Nome completo</label>
+        <input type="text" id="nome" required autocomplete="name">
+        <label for="email">E-mail</label>
+        <input type="email" id="email" required autocomplete="email">
+        <label for="telefone">Telefone ou WhatsApp (opcional)</label>
+        <input type="tel" id="telefone" autocomplete="tel">
+        <label for="senha">Senha (mínimo 6 caracteres)</label>
+        <input type="password" id="senha" required minlength="6" autocomplete="new-password">
+        <label for="confirmacao">Repita a senha</label>
+        <input type="password" id="confirmacao" required minlength="6" autocomplete="new-password">
+        <button type="submit" class="botao botao-largo">Criar conta</button>
+        <p id="mensagem" class="mensagem" role="alert"></p>
+      </form>
+      <p class="rodape-form">Já tem conta? <a href="login.html">Entrar</a></p>
+    </section>
+  </main>
+
+  <script src="js/classes.js"></script>
+  <script src="js/sessao.js"></script>
+  <script src="js/cadastro.js"></script>
+</body>
+</html>

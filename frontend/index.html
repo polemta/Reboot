@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Peças usadas de computador · TrocaPeças</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/logo.png" alt="ReBoot" class="logo"></a>
+    <nav>
+      <a href="index.html">Vitrine</a>
+      <a href="anunciar.html" data-visivel="logado">Anunciar peça</a>
+      <a href="meus-anuncios.html" data-visivel="logado">Meus anúncios</a>
+      <a href="admin.html" data-visivel="admin">Painel admin</a>
+      <a href="login.html" data-visivel="visitante">Entrar</a>
+      <a href="cadastro.html" class="botao-nav" data-visivel="visitante">Criar conta</a>
+      <span id="saudacao" data-visivel="logado"></span>
+      <button id="btn-sair" type="button" data-visivel="logado">Sair</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="apresentacao">
+      <h1>Peças usadas que ainda têm muita vida</h1>
+      <p>Doe o que está parado na gaveta ou venda por um preço justo. Encontre processador, memória, placa de vídeo e muito mais.</p>
+    </section>
+
+    <section class="filtros" aria-label="Filtros">
+      <div class="abas" role="group" aria-label="Tipo de anúncio">
+        <button type="button" class="aba ativa" data-tipo="">Todas</button>
+        <button type="button" class="aba" data-tipo="doacao">Doação</button>
+        <button type="button" class="aba" data-tipo="venda">Venda</button>
+      </div>
+      <select id="filtro-categoria" aria-label="Categoria">
+        <option value="">Todas as categorias</option>
+      </select>
+      <input type="search" id="busca" placeholder="Buscar por nome ou descrição" aria-label="Buscar">
+    </section>
+
+    <p id="contador" aria-live="polite"></p>
+    <section id="lista-anuncios" class="grade"></section>
+    <p id="sem-resultados" class="vazio oculto">Nenhuma peça encontrada com esses filtros. Tente outra categoria ou volte mais tarde.</p>
+  </main>
+
+  <template id="tpl-card">
+    <article class="card">
+      <!-- NOVO: galeria de imagens -->
+      <div class="galeria">
+        <img class="foto-principal" alt="" loading="lazy">
+        <div class="sem-foto">Sem foto</div>
+        <div class="miniaturas"></div>
+      </div>
+      <div class="card-topo">
+        <span class="selo" data-campo="tipo"></span>
+        <span class="categoria" data-campo="categoria"></span>
+      </div>
+      <h3 data-campo="titulo"></h3>
+      <p class="descricao" data-campo="descricao"></p>
+      <p class="meta">Condição: <strong data-campo="condicao"></strong></p>
+      <p class="preco" data-campo="preco"></p>
+      <div class="contato">
+        <p class="vendedor" data-campo="vendedor"></p>
+        <p data-campo="contato"></p>
+      </div>
+    </article>
+  </template>
+
+  <!-- NOVO: modelo de miniatura da galeria -->
+  <template id="tpl-miniatura">
+    <button type="button" class="miniatura" aria-label="Ver esta foto">
+      <img alt="" loading="lazy">
+    </button>
+  </template>
+
+  <script src="js/classes.js"></script>
+  <script src="js/sessao.js"></script>
+  <script src="js/index.js"></script>
+</body>
+</html>
